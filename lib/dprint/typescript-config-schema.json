@@ -42,6 +42,7 @@
         "singleBodyPosition",
         "nextControlFlowPosition",
         "blockPadding",
+        "singleLineBody",
         "memberSpacing"
       ]
     },
@@ -1298,6 +1299,26 @@
         }
       ]
     },
+    "singleLineBody": {
+      "description": "Whether to keep a function body that's written on one line on one line when it fits. Includes methods, getters, setters, and arrow functions with a block body. A multi-line body stays multi-line, as does a body whose open brace goes on the next line. With `semicolons: asi`, only a body with one statement stays on one line.",
+      "type": "string",
+      "oneOf": [
+        {
+          "description": "Puts the statements of a body on their own lines.",
+          "type": "string",
+          "enum": [
+            "never"
+          ]
+        },
+        {
+          "description": "Maintains a body written on one line when it fits.",
+          "type": "string",
+          "enum": [
+            "maintain"
+          ]
+        }
+      ]
+    },
     "typeLiteral.separatorKind": {
       "description": "The kind of separator to use in type literals.",
       "type": "string",
@@ -2367,6 +2388,9 @@
     "forStatement.spaceAfterSemicolons": {
       "$ref": "#/definitions/forStatement.spaceAfterSemicolons"
     },
+    "singleLineBody": {
+      "$ref": "#/definitions/singleLineBody"
+    },
     "functionDeclaration.spaceBeforeParentheses": {
       "$ref": "#/definitions/functionDeclaration.spaceBeforeParentheses"
     },
@@ -2579,6 +2603,27 @@
     },
     "arrowFunction.bracePosition": {
       "$ref": "#/definitions/bracePosition"
+    },
+    "arrowFunction.singleLineBody": {
+      "$ref": "#/definitions/singleLineBody"
+    },
+    "constructor.singleLineBody": {
+      "$ref": "#/definitions/singleLineBody"
+    },
+    "functionDeclaration.singleLineBody": {
+      "$ref": "#/definitions/singleLineBody"
+    },
+    "functionExpression.singleLineBody": {
+      "$ref": "#/definitions/singleLineBody"
+    },
+    "getAccessor.singleLineBody": {
+      "$ref": "#/definitions/singleLineBody"
+    },
+    "method.singleLineBody": {
+      "$ref": "#/definitions/singleLineBody"
+    },
+    "setAccessor.singleLineBody": {
+      "$ref": "#/definitions/singleLineBody"
     },
     "classDeclaration.blockPadding": {
       "$ref": "#/definitions/blockPadding"
