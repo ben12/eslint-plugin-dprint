@@ -1,5 +1,30 @@
 {
   "type": "object",
+  "x-plugin": {
+    "displayName": "typescript",
+    "description": "TypeScript/JavaScript code formatter.",
+    "keywords": [
+      "javascript",
+      "typescript",
+      "node",
+      "deno",
+      "ecmascript"
+    ],
+    "configKey": "typescript",
+    "fileExtensions": [
+      "ts",
+      "tsx",
+      "mts",
+      "cts",
+      "js",
+      "jsx",
+      "cjs",
+      "mjs"
+    ],
+    "configExcludes": [
+      "**/node_modules"
+    ]
+  },
   "x-playground": {
     "input": [
       "import {Component,type Props} from './component.ts'",
@@ -2997,5 +3022,6 @@
     "importDeclaration.forceMultiLine": {
       "$ref": "#/definitions/forceMultiLineSpecifiers"
     }
-  }
+  },
+  "x-overview": "Formats TypeScript and JavaScript code, including JSX, with all the JavaScript syntax that the TypeScript compiler supports.\n\nFormats .ts, .tsx, .mts, .cts, .js, .jsx, .cjs, and .mjs files.\n\n## Install and setup\n\nIn your project's directory with a dprint.json file, run:\n\n```shellsession\ndprint add typescript\n```\n\nThis will update your config file to have an entry for the plugin. Then optionally specify a `\"typescript\"` property to add configuration:\n\n```jsonc\n{\n  \"typescript\": {\n    // typescript config goes here\n  },\n  \"plugins\": [\n    \"npm:@dprint/typescript@0.104.2\"\n  ]\n}\n```\n\n## Ignoring files\n\nAdd an ignore file comment as the **first** comment in the file:\n\n```ts\n// dprint-ignore-file\n```\n\n## Ignore comments\n\nAdd an ignore comment before the code:\n\n```ts\n// dprint-ignore\nconst identity = [\n    1, 0, 0,\n    0, 1, 0,\n    0, 0, 1,\n];\n\n// or even...\n\nconst identity = /* dprint-ignore */ [\n    1, 0, 0,\n    0, 1, 0,\n    0, 0, 1,\n];\n```\n"
 }

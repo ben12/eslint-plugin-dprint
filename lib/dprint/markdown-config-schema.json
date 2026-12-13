@@ -73,11 +73,19 @@
       ]
     },
     {
+      "title": "Thematic breaks",
+      "description": "The character thematic breaks are written with.",
+      "properties": [
+        "thematicBreak.kind"
+      ]
+    },
+    {
       "title": "Lists",
       "description": "The markers and indentation of list items.",
       "properties": [
         "list.unorderedMarker",
         "list.indentKind",
+        "list.orderedNumbering",
         "unorderedListKind",
         "listIndentKind"
       ]
@@ -90,6 +98,7 @@
         "codeBlock.raiseSyntaxErrors",
         "codeBlock.preserveIndentation",
         "codeBlock.preserveBlankLines",
+        "codeBlock.fence",
         "codeBlock.useTabs",
         "codeBlock.indentWidth",
         "tags"
@@ -113,6 +122,20 @@
         "table.skipFormat",
         "table.cellPadding",
         "table.minColumnWidth"
+      ]
+    },
+    {
+      "title": "Front matter",
+      "description": "The yaml front matter at the top of the file.",
+      "properties": [
+        "frontMatter.skipFormat"
+      ]
+    },
+    {
+      "title": "Python-Markdown",
+      "description": "The syntax of Python-Markdown's extensions, which tools like mkdocs use.",
+      "properties": [
+        "pythonMarkdown.blocks"
       ]
     },
     {
@@ -315,6 +338,33 @@
         }
       ]
     },
+    "thematicBreak.kind": {
+      "description": "The character to write thematic breaks with. Where that character would change what the break is read as, the other one of dashes and asterisks is written instead: dashes beneath a paragraph would underline it into a heading, and a break of the same character as the list marker beside it would read as one longer break.",
+      "type": "string",
+      "oneOf": [
+        {
+          "description": "Writes `---`.",
+          "type": "string",
+          "enum": [
+            "dashes"
+          ]
+        },
+        {
+          "description": "Writes `***`.",
+          "type": "string",
+          "enum": [
+            "asterisks"
+          ]
+        },
+        {
+          "description": "Writes `___`.",
+          "type": "string",
+          "enum": [
+            "underscores"
+          ]
+        }
+      ]
+    },
     "list.unorderedMarker": {
       "description": "The character to write the marker of an unordered list's items with.",
       "type": "string",
@@ -331,6 +381,33 @@
           "type": "string",
           "enum": [
             "asterisks"
+          ]
+        }
+      ]
+    },
+    "list.orderedNumbering": {
+      "description": "How to number the items of an ordered list. Only the number of a list's first item changes how it renders, so the numbers of the items after it are free to be counted up or repeated.",
+      "type": "string",
+      "oneOf": [
+        {
+          "description": "Counts up from the list's first number, unless the list's first two items are both written as `1`, in which case every item is.",
+          "type": "string",
+          "enum": [
+            "auto"
+          ]
+        },
+        {
+          "description": "Counts up from the list's first number (ex. `1.`, `2.`, `3.`).",
+          "type": "string",
+          "enum": [
+            "ascending"
+          ]
+        },
+        {
+          "description": "Writes every item with the list's first number (ex. `1.`, `1.`, `1.`).",
+          "type": "string",
+          "enum": [
+            "same"
           ]
         }
       ]
@@ -431,6 +508,26 @@
           "type": "boolean",
           "enum": [
             false
+          ]
+        }
+      ]
+    },
+    "codeBlock.fence": {
+      "description": "The character to write the fences of a fenced code block with. A code block whose info string holds a backtick is always fenced with tildes, since a backtick fence's info string can't hold one.",
+      "type": "string",
+      "oneOf": [
+        {
+          "description": "Fences code blocks with backticks (ex. ```` ``` ````).",
+          "type": "string",
+          "enum": [
+            "backticks"
+          ]
+        },
+        {
+          "description": "Fences code blocks with tildes (ex. `~~~`).",
+          "type": "string",
+          "enum": [
+            "tildes"
           ]
         }
       ]
@@ -600,6 +697,46 @@
       "minimum": 1,
       "maximum": 255
     },
+    "frontMatter.skipFormat": {
+      "description": "Whether to leave the yaml front matter at the top of the file as it was written rather than formatting it with the plugin that handles yaml.",
+      "type": "boolean",
+      "oneOf": [
+        {
+          "description": "Leaves the front matter as it was written.",
+          "type": "boolean",
+          "enum": [
+            true
+          ]
+        },
+        {
+          "description": "Formats the front matter with the plugin that handles yaml.",
+          "type": "boolean",
+          "enum": [
+            false
+          ]
+        }
+      ]
+    },
+    "pythonMarkdown.blocks": {
+      "description": "Whether to read the blocks of Python-Markdown's extensions that hold content indented beneath a header line: admonitions (ex. `!!! note`), collapsible blocks from pymdownx's details (ex. `??? note`) and content tabs from pymdownx's tabbed (ex. `=== \"Tab\"`). The content of such a block is formatted, and kept indented by four spaces beneath its header.",
+      "type": "boolean",
+      "oneOf": [
+        {
+          "description": "Formats the content of the blocks, keeping it indented beneath its header.",
+          "type": "boolean",
+          "enum": [
+            true
+          ]
+        },
+        {
+          "description": "Reads the blocks as CommonMark does, which makes the header a paragraph. Content written right beneath the header is more of that paragraph, and content after a blank line is an indented code block.",
+          "type": "boolean",
+          "enum": [
+            false
+          ]
+        }
+      ]
+    },
     "deno": {
       "description": "Top level configuration that sets the configuration to what is used in Deno.",
       "type": "boolean",
@@ -661,8 +798,14 @@
       "minimum": 1,
       "type": "integer"
     },
+    "thematicBreak.kind": {
+      "$ref": "#/definitions/thematicBreak.kind"
+    },
     "list.unorderedMarker": {
       "$ref": "#/definitions/list.unorderedMarker"
+    },
+    "list.orderedNumbering": {
+      "$ref": "#/definitions/list.orderedNumbering"
     },
     "list.indentKind": {
       "$ref": "#/definitions/list.indentKind"
@@ -678,6 +821,9 @@
     },
     "codeBlock.preserveBlankLines": {
       "$ref": "#/definitions/codeBlock.preserveBlankLines"
+    },
+    "codeBlock.fence": {
+      "$ref": "#/definitions/codeBlock.fence"
     },
     "codeBlock.useTabs": {
       "$ref": "#/definitions/codeBlock.useTabs"
@@ -708,6 +854,12 @@
     },
     "table.minColumnWidth": {
       "$ref": "#/definitions/table.minColumnWidth"
+    },
+    "frontMatter.skipFormat": {
+      "$ref": "#/definitions/frontMatter.skipFormat"
+    },
+    "pythonMarkdown.blocks": {
+      "$ref": "#/definitions/pythonMarkdown.blocks"
     },
     "deno": {
       "$ref": "#/definitions/deno"
